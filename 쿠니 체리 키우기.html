@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>쿠니 체리 키우기</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 한글 웹폰트: Jua & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FFF9F2;
+            --pink-card: #FFD6E0;
+            --pink-soft: #FFEBF0;
+            --pink-mid: #FF8FAB;
+            --pink-deep: #FF5D8F;
+            --text-cocoa: #4A3531;
+            --text-muted: #846A65;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: var(--bg-cream);
+            color: var(--text-cocoa);
+            font-family: 'Noto Sans KR', sans-serif;
+            background-image:
+                radial-gradient(#FFD6E0 1.8px, transparent 1.8px),
+                radial-gradient(#FFE5EC 1.8px, var(--bg-cream) 1.8px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        .font-jua {
+            font-family: 'Jua', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* 모바일·태블릿 세로 풀스크린 프레임 */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 12px 12px 12px;
+            gap: 8px;
+            position: relative;
+        }
+
+        /* 딸기우유 핑크 둥근 카드 */
+        .pink-card {
+            background: linear-gradient(180deg, #FFEBF0 0%, #FFD6E0 100%);
+            border: 2.5px solid #FF8FAB;
+            border-radius: 26px;
+            box-shadow: 0 6px 16px rgba(255, 143, 171, 0.22);
+        }
+
+        .cream-pill {
+            background-color: #FFFDF9;
+            border: 2px solid #FFB3C6;
+            border-radius: 9999px;
+            box-shadow: 0 2px 6px rgba(255, 143, 171, 0.14);
+        }
+
+        /* 아늑한 파스텔 캣룸 무대 */
+        .cat-room-stage {
+            position: relative;
+            flex: 1;
+            min-height: 210px;
+            border-radius: 30px;
+            border: 3px solid #FF8FAB;
+            background-color: #FFF6E9;
+            box-shadow:
+                0 8px 20px rgba(255, 143, 171, 0.22),
+                inset 0 4px 12px rgba(255, 255, 255, 0.85);
+            overflow: hidden;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        /* 별빛 & 날개 애니메이션 */
+        @keyframes roomTwinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.82) rotate(0deg); }
+            50% { opacity: 0.95; transform: scale(1.15) rotate(18deg); }
+        }
+        .twinkle-star {
+            animation: roomTwinkle 2.8s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes wingFlutter {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(-7deg) scale(1.04); }
+        }
+        .angel-wing-anim {
+            transform-origin: 80px 104px;
+            animation: wingFlutter 1.4s ease-in-out infinite;
+        }
+
+        /* 고양이 걷기·숨쉬기·행동 애니메이션 */
+        @keyframes catIdle {
+            0%, 100% { transform: translateY(0) scale(1, 1); }
+            50% { transform: translateY(-2.5px) scale(1.025, 0.98); }
+        }
+
+        @keyframes catWalkBob {
+            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+            50% { transform: translateY(-4.5px) rotate(1.5deg); }
+        }
+
+        @keyframes legSwingL {
+            0%, 100% { transform: rotate(-18deg); }
+            50% { transform: rotate(18deg); }
+        }
+
+        @keyframes legSwingR {
+            0%, 100% { transform: rotate(18deg); }
+            50% { transform: rotate(-18deg); }
+        }
+
+        @keyframes tailSway {
+            0%, 100% { transform: rotate(-8deg); }
+            50% { transform: rotate(9deg); }
+        }
+
+        @keyframes catEatNom {
+            0%, 100% { transform: translateY(0) scale(1, 1); }
+            25% { transform: translateY(4px) scale(1.06, 0.93); }
+            50% { transform: translateY(-2px) scale(0.98, 1.03); }
+            75% { transform: translateY(4px) scale(1.05, 0.94); }
+        }
+
+        @keyframes catJumpJoy {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-18px) rotate(-6deg) scale(1.08); }
+            50% { transform: translateY(-3px) rotate(6deg) scale(0.96); }
+            75% { transform: translateY(-12px) rotate(-3deg) scale(1.04); }
+            100% { transform: translateY(0) rotate(0deg) scale(1); }
+        }
+
+        @keyframes catPurrLove {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-4deg) scale(1.05, 0.97); }
+            75% { transform: rotate(4deg) scale(1.05, 0.97); }
+        }
+
+        @keyframes catNapBreath {
+            0%, 100% { transform: scale(1, 1); }
+            50% { transform: scale(1.05, 0.94); }
+        }
+
+        @keyframes floatParticle {
+            0% { opacity: 1; transform: translateY(0) scale(0.85); }
+            100% { opacity: 0; transform: translateY(-48px) scale(1.25); }
+        }
+
+        @keyframes targetPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.85; }
+            50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+        }
+
+        .cat-idle { animation: catIdle 2.2s ease-in-out infinite; }
+        .cat-walking { animation: catWalkBob 0.4s ease-in-out infinite; }
+        .cat-walking .paw-fl, .cat-walking .paw-br {
+            transform-origin: 50% 0%;
+            animation: legSwingL 0.4s ease-in-out infinite;
+        }
+        .cat-walking .paw-fr, .cat-walking .paw-bl {
+            transform-origin: 50% 0%;
+            animation: legSwingR 0.4s ease-in-out infinite;
+        }
+        .cat-tail {
+            transform-origin: 70% 85%;
+            animation: tailSway 1.7s ease-in-out infinite;
+        }
+        .cat-eat { animation: catEatNom 0.55s ease-in-out 2; }
+        .cat-joy { animation: catJumpJoy 0.7s ease-in-out; }
+        .cat-purr { animation: catPurrLove 0.6s ease-in-out 2; }
+        .cat-nap { animation: catNapBreath 2.8s ease-in-out infinite; }
+
+        /* 방 안 고양이 액터 & 정방향 말풍선 */
+        .room-cat-actor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            will-change: transform;
+            touch-action: manipulation;
+        }
+
+        .cat-flip-wrapper {
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        /* 드래그 타겟 링 */
+        .cat-target-ring {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            width: 112px;
+            height: 112px;
+            border-radius: 9999px;
+            border: 3.5px dashed #FF5D8F;
+            background: radial-gradient(circle, rgba(255, 243, 176, 0.44) 0%, rgba(255, 143, 171, 0.14) 70%, transparent 100%);
+            box-shadow: 0 0 18px rgba(255, 93, 143, 0.45);
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.9);
+            transition: opacity 0.15s ease;
+            z-index: -1;
+        }
+        .cat-target-ring.active {
+            opacity: 1;
+            animation: targetPulse 0.75s ease-in-out infinite;
+        }
+
+        /* 머리 위 정방향 말풍선 (절대 좌우 반전되지 않음) */
+        .head-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 2.2px solid #FF8FAB;
+            border-radius: 15px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-cocoa);
+            box-shadow: 0 3px 8px rgba(255, 93, 143, 0.22);
+            white-space: nowrap;
+            margin-bottom: 3px;
+            z-index: 25;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .head-bubble.want-active {
+            background: #FFF0F5;
+            border-color: #FF5D8F;
+            color: #C9184A;
+        }
+        .head-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 5px 0;
+            border-style: solid;
+            border-color: #FF8FAB transparent transparent transparent;
+        }
+        .head-bubble.want-active::after {
+            border-color: #FF5D8F transparent transparent transparent;
+        }
+
+        /* 드래그 아이템 트레이 카드 */
+        .drag-item-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF2F6 100%);
+            border: 2.5px solid #FF8FAB;
+            border-bottom-width: 4px;
+            border-radius: 18px;
+            user-select: none;
+            touch-action: none;
+            cursor: grab;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease;
+            box-shadow: 0 4px 10px rgba(255, 143, 171, 0.18);
+        }
+        .drag-item-card:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+        .drag-item-card.want-match {
+            background: linear-gradient(180deg, #FFFBE0 0%, #FFE3EE 100%);
+            border-color: #FF5D8F;
+            box-shadow: 0 0 0 2px rgba(255, 93, 143, 0.22), 0 4px 12px rgba(255, 93, 143, 0.25);
+        }
+        .drag-item-card.dragging-source {
+            opacity: 0.45;
+            transform: scale(0.92);
+        }
+
+        /* 손가락/마우스를 따라다니는 플로팅 드래그 고스트 */
+        #drag-ghost {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #FFFFFF 35%, #FFE3EE 100%);
+            border: 3px solid #FF5D8F;
+            box-shadow: 0 10px 24px rgba(255, 93, 143, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate3d(-999px, -999px, 0);
+        }
+
+        /* 일반 파스텔 버튼 */
+        .pastel-btn {
+            background: #FFFFFF;
+            border: 2px solid #FF8FAB;
+            border-bottom-width: 3.5px;
+            border-radius: 14px;
+            color: var(--text-cocoa);
+            transition: transform 0.08s ease;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .pastel-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .pastel-pink-btn {
+            background: linear-gradient(180deg, #FF8FAB 0%, #FF5D8F 100%);
+            border: 2px solid #D94872;
+            border-bottom-width: 3.5px;
+            border-radius: 14px;
+            color: #FFFFFF;
+            transition: transform 0.08s ease;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .pastel-pink-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .pastel-mint-btn {
+            background: linear-gradient(180deg, #8CE0B8 0%, #52B788 100%);
+            border: 2px solid #3A966B;
+            border-bottom-width: 3.5px;
+            border-radius: 14px;
+            color: #FFFFFF;
+            transition: transform 0.08s ease;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .pastel-mint-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .floating-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatParticle 1.05s ease-out forwards;
+            font-size: 1.15rem;
+            font-weight: 700;
+            z-index: 45;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.95);
+        }
+
+        .drawer-scroll {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #FF8FAB transparent;
+        }
+        .drawer-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .drawer-scroll::-webkit-scrollbar-thumb {
+            background-color: #FF8FAB;
+            border-radius: 999px;
+        }
+
+        #toast-banner {
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 드래그 시 손가락/커서를 따라다니는 플로팅 아이템 -->
+    <div id="drag-ghost" class="hidden" aria-hidden="true">
+        <span id="drag-ghost-icon" class="text-2xl leading-none">🍚</span>
+        <span id="drag-ghost-label" class="font-jua text-[10px] text-[#FF5D8F] mt-0.5 leading-none">밥그릇</span>
+    </div>
+
+    <div class="app-shell">
+
+        <!-- =================================================================
+             1. 상단 HUD (캣하우스 레벨/XP, 냥코인 & 초당 수익, 사운드 토글)
+             ================================================================= -->
+        <header class="pink-card px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+                <div class="w-9 h-9 rounded-2xl bg-white border-2 border-[#FF8FAB] flex flex-col items-center justify-center shrink-0 shadow-sm">
+                    <span class="text-[9px] font-bold text-[#FF5D8F] leading-none">LV</span>
+                    <span id="house-level-txt" class="font-jua text-sm text-[#4A3531] leading-tight">1</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-1">
+                        <h1 id="house-title-txt" class="font-jua text-sm sm:text-base text-[#FF477E] truncate">
+                            쿠니 체리 키우기
+                        </h1>
+                        <span id="house-xp-txt" class="text-[10px] font-bold text-[#846A65] shrink-0">0/100</span>
+                    </div>
+                    <div class="w-full h-2 bg-white/95 rounded-full overflow-hidden border border-[#FFB3C6] mt-0.5">
+                        <div id="house-xp-bar" class="h-full bg-gradient-to-r from-[#FF8FAB] to-[#FF5D8F] rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <div class="cream-pill px-2.5 py-1 flex items-center gap-1.5">
+                    <span class="text-sm leading-none">🪙</span>
+                    <div class="flex flex-col leading-none">
+                        <span id="coin-count-txt" class="font-jua text-xs sm:text-sm text-[#4A3531]">200</span>
+                        <span id="coin-rate-txt" class="text-[9px] font-bold text-[#FF5D8F]">+2/초</span>
+                    </div>
+                </div>
+
+                <button id="sound-toggle-btn" type="button" onclick="toggleSound()" aria-label="효과음 켜기/끄기"
+                    class="w-9 h-9 rounded-full bg-white border-2 border-[#FF8FAB] flex items-center justify-center text-sm shadow-sm active:scale-95 transition">
+                    🔊
+                </button>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             2. 중앙 반짝이는 파스텔 캣룸 무대 (쿠니 & 체리 산책 + 드롭 + 실시간 코스튬)
+             ================================================================= -->
+        <section id="catRoomStage" onclick="handleRoomTap(event)" class="cat-room-stage">
+            <!-- 방 배경 & 업그레이드 가구 SVG -->
+            <svg viewBox="0 0 460 320" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+                <!-- 크림색 벽지 & 파스텔 몰딩 -->
+                <rect x="0" y="0" width="460" height="172" fill="#FFF8EC"/>
+                <rect x="0" y="164" width="460" height="8" fill="#F2D4B7"/>
+                <!-- 따뜻한 원목 바닥 -->
+                <rect x="0" y="172" width="460" height="148" fill="#FCE5CD"/>
+                <line x1="0" y1="210" x2="460" y2="210" stroke="#EFC9A8" stroke-width="1.5"/>
+                <line x1="0" y1="250" x2="460" y2="250" stroke="#EFC9A8" stroke-width="1.5"/>
+                <line x1="0" y1="290" x2="460" y2="290" stroke="#EFC9A8" stroke-width="1.5"/>
+
+                <!-- 파스텔 창문 -->
+                <g transform="translate(24, 24)">
+                    <rect x="0" y="0" width="86" height="80" rx="12" fill="#D8F3FF" stroke="#DFAF90" stroke-width="4.5"/>
+                    <circle cx="25" cy="27" r="9" fill="#FFFFFF" opacity="0.92"/>
+                    <circle cx="37" cy="25" r="11" fill="#FFFFFF" opacity="0.92"/>
+                    <circle cx="49" cy="28" r="8.5" fill="#FFFFFF" opacity="0.92"/>
+                    <line x1="43" y1="0" x2="43" y2="80" stroke="#DFAF90" stroke-width="3.5"/>
+                    <line x1="0" y1="40" x2="86" y2="40" stroke="#DFAF90" stroke-width="3.5"/>
+                    <!-- 딸기우유 커튼 -->
+                    <path d="M-3 -2 Q12 32 3 82 L-5 82 Z" fill="#FFB3C6"/>
+                    <path d="M89 -2 Q74 32 83 82 L91 82 Z" fill="#FFB3C6"/>
+                </g>
+
+                <!-- 벽 냥발 액자 -->
+                <g transform="translate(142, 34)">
+                    <rect x="0" y="0" width="38" height="38" rx="10" fill="#FFFDF9" stroke="#FFB3C6" stroke-width="2.5"/>
+                    <circle cx="19" cy="22" r="6" fill="#FF8FAB"/>
+                    <circle cx="12" cy="14.5" r="2.8" fill="#FF8FAB"/>
+                    <circle cx="19" cy="12.5" r="2.8" fill="#FF8FAB"/>
+                    <circle cx="26" cy="14.5" r="2.8" fill="#FF8FAB"/>
+                </g>
+
+                <!-- 반짝이는 파스텔 별빛 장식 -->
+                <g fill="#FFD166">
+                    <polygon class="twinkle-star" points="222,28 225,35 232,38 225,41 222,48 219,41 212,38 219,35"/>
+                    <polygon class="twinkle-star" style="animation-delay: 1.1s;" points="304,46 306,51 311,53 306,55 304,60 302,55 297,53 302,51"/>
+                    <polygon class="twinkle-star" style="animation-delay: 1.9s;" points="196,82 198,86 202,88 198,90 196,94 194,90 190,88 194,86"/>
+                </g>
+
+                <!-- [가구 3] 원목 캣타워 (우측 상단) -->
+                <g id="furn-tower" transform="translate(348, 36)">
+                    <rect x="44" y="38" width="14" height="90" fill="#E4BE99" stroke="#4A3531" stroke-width="2"/>
+                    <rect x="16" y="74" width="12" height="54" fill="#E4BE99" stroke="#4A3531" stroke-width="2"/>
+                    <rect x="4" y="68" width="42" height="10" rx="5" fill="#FFD6E0" stroke="#4A3531" stroke-width="2"/>
+                    <rect x="26" y="30" width="48" height="10" rx="5" fill="#FFEBF0" stroke="#4A3531" stroke-width="2"/>
+                    <rect x="0" y="124" width="84" height="12" rx="6" fill="#FF8FAB" stroke="#4A3531" stroke-width="2"/>
+                    <path d="M34 30 L34 12 L50 2 L66 12 L66 30 Z" fill="#FFF3B0" stroke="#4A3531" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="50" cy="21" r="6" fill="#4A3531"/>
+                </g>
+
+                <!-- 중앙 딸기우유 원형 러그 -->
+                <ellipse cx="230" cy="242" rx="164" ry="48" fill="#FFE5EC" stroke="#FFB3C6" stroke-width="3" stroke-dasharray="7 5"/>
+                <ellipse cx="230" cy="242" rx="136" ry="37" fill="#FFF4F7"/>
+
+                <!-- [가구 1] 2단 냥냥 밥그릇 & 급수기 (좌측 바닥) -->
+                <g id="furn-bowl" transform="translate(28, 182)">
+                    <ellipse cx="18" cy="12" rx="16" ry="5.5" fill="#90DBF4" stroke="#4A3531" stroke-width="2"/>
+                    <path d="M4 12 L7 22 L29 22 L32 12 Z" fill="#A0C4FF" stroke="#4A3531" stroke-width="2"/>
+                    <ellipse cx="52" cy="14" rx="15" ry="5" fill="#FFCCD5" stroke="#4A3531" stroke-width="2"/>
+                    <path d="M39 14 L42 23 L62 23 L65 14 Z" fill="#FF8FAB" stroke="#4A3531" stroke-width="2"/>
+                    <circle cx="48" cy="13" r="2.2" fill="#8D5B4C"/>
+                    <circle cx="53" cy="12.5" r="2.2" fill="#8D5B4C"/>
+                    <circle cx="56" cy="14" r="2.2" fill="#8D5B4C"/>
+                </g>
+
+                <!-- [가구 2] 딸기 방석 쿠션 (우측 하단) -->
+                <g id="furn-cushion" transform="translate(342, 246)" class="hidden">
+                    <ellipse cx="36" cy="24" rx="34" ry="16" fill="#FF7597" stroke="#4A3531" stroke-width="2.2"/>
+                    <ellipse cx="36" cy="21" rx="26" ry="11" fill="#FFB3C6"/>
+                    <circle cx="24" cy="20" r="1.5" fill="#FFF3B0"/>
+                    <circle cx="36" cy="18" r="1.5" fill="#FFF3B0"/>
+                    <circle cx="48" cy="20" r="1.5" fill="#FFF3B0"/>
+                    <circle cx="30" cy="25" r="1.5" fill="#FFF3B0"/>
+                    <circle cx="42" cy="25" r="1.5" fill="#FFF3B0"/>
+                    <path d="M26 9 L36 14 L46 9 L41 6 L36 10 L31 6 Z" fill="#74C69D" stroke="#4A3531" stroke-width="1.5"/>
+                </g>
+
+                <!-- [가구 4] 깃털 낚싯대 거치대 & 털실공 (좌측 하단) -->
+                <g id="furn-toy" transform="translate(26, 250)" class="hidden">
+                    <circle cx="22" cy="26" r="12" fill="#FFF3B0" stroke="#4A3531" stroke-width="2"/>
+                    <path d="M13 22 Q22 17 31 22 M12 28 Q22 23 32 28 M18 15 Q24 26 18 37" fill="none" stroke="#F4A261" stroke-width="1.8"/>
+                    <line x1="36" y1="34" x2="62" y2="8" stroke="#8D5B4C" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M62 8 Q72 14 68 24" fill="none" stroke="#FF8FAB" stroke-width="1.8"/>
+                    <ellipse cx="68" cy="27" rx="5" ry="8" fill="#FF5D8F" stroke="#4A3531" stroke-width="1.6"/>
+                </g>
+            </svg>
+
+            <!-- 상단 안내 뱃지 -->
+            <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between z-20 pointer-events-none">
+                <div class="bg-white/95 border border-[#FFB3C6] rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-jua text-[#4A3531] shadow-sm">
+                    💕 남매 친밀도 <span id="bond-level-txt" class="text-[#FF477E]">Lv.1</span>
+                </div>
+                <div class="bg-white/95 border border-[#FFB3C6] rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#846A65] shadow-sm">
+                    🧺 아이템을 고양이에게 드래그!
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 오빠 고양이: 쿠니 (남아, 치비 치즈크림냥 + 실시간 착용 코스튬 슬롯)
+                 ========================================================= -->
+            <div id="actor-kooni" onclick="onCatTap(event, 'kooni')" class="room-cat-actor" style="z-index: 12;">
+                <div id="kooni-bubble" class="head-bubble">
+                    체리야 잘 따라와! 🐾
+                </div>
+                <div id="kooni-flip" class="cat-flip-wrapper">
+                    <div id="target-ring-kooni" class="cat-target-ring"></div>
+                    <div id="kooni-sprite" class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center cat-walking">
+                        <svg viewBox="0 0 160 155" class="w-full h-full overflow-visible">
+                            <!-- 바닥 그림자 -->
+                            <ellipse cx="80" cy="143" rx="38" ry="7" fill="#D4AE98" opacity="0.55"/>
+
+                            <!-- [코스튬 슬롯: 미니 천사 날개 (등 뒤)] -->
+                            <g id="kooni-acc-wings" class="angel-wing-anim hidden">
+                                <path d="M52 96 C26 76 16 94 28 106 C20 112 32 122 50 112 Z" fill="#FFFFFF" stroke="#8ECAE6" stroke-width="2.6" stroke-linejoin="round"/>
+                                <path d="M108 96 C134 76 144 94 132 106 C140 112 128 122 110 112 Z" fill="#FFFFFF" stroke="#8ECAE6" stroke-width="2.6" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- 통통한 꼬리 -->
+                            <g class="cat-tail">
+                                <path d="M108 116 Q142 102 136 74 Q132 62 122 71 Q127 92 104 106" fill="#E3A145" stroke="#4A3531" stroke-width="3.6" stroke-linecap="round"/>
+                            </g>
+                            <!-- 앙증맞은 뒷발 -->
+                            <ellipse class="paw-bl" cx="62" cy="133" rx="8.5" ry="8" fill="#E3A145" stroke="#4A3531" stroke-width="3.2"/>
+                            <ellipse class="paw-br" cx="98" cy="133" rx="8.5" ry="8" fill="#E3A145" stroke="#4A3531" stroke-width="3.2"/>
+                            <!-- 동글동글한 치비 몸통 -->
+                            <path d="M48 130 C44 100 54 88 80 88 C106 88 116 100 112 130 Z" fill="#F8CD82" stroke="#4A3531" stroke-width="3.6" stroke-linejoin="round"/>
+                            <ellipse cx="80" cy="114" rx="18" ry="13" fill="#FFF9EE"/>
+
+                            <!-- 기본 하늘색 반다나 스카프 -->
+                            <g id="kooni-default-neck">
+                                <path d="M54 90 Q80 100 106 90 L102 99 Q80 108 58 99 Z" fill="#7EC8E3" stroke="#4A3531" stroke-width="2.6" stroke-linejoin="round"/>
+                                <polygon points="80,98 71,111 89,111" fill="#A8E1F5" stroke="#4A3531" stroke-width="2.6" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 하늘색 체크 나비넥타이] -->
+                            <g id="kooni-acc-bowtie" class="hidden">
+                                <polygon points="80,96 63,87 63,105" fill="#7EC8E3" stroke="#4A3531" stroke-width="2.6" stroke-linejoin="round"/>
+                                <polygon points="80,96 97,87 97,105" fill="#7EC8E3" stroke="#4A3531" stroke-width="2.6" stroke-linejoin="round"/>
+                                <line x1="68" y1="90" x2="68" y2="102" stroke="#FFFFFF" stroke-width="1.8"/>
+                                <line x1="92" y1="90" x2="92" y2="102" stroke="#FFFFFF" stroke-width="1.8"/>
+                                <circle cx="80" cy="96" r="5" fill="#FFF3B0" stroke="#4A3531" stroke-width="2.5"/>
+                            </g>
+
+                            <!-- 통통한 하얀 양말 앞발 -->
+                            <ellipse class="paw-fl" cx="67" cy="135" rx="9" ry="7.5" fill="#FFF9EE" stroke="#4A3531" stroke-width="3.2"/>
+                            <ellipse class="paw-fr" cx="93" cy="135" rx="9" ry="7.5" fill="#FFF9EE" stroke="#4A3531" stroke-width="3.2"/>
+                            <!-- 큰 치비 귀 -->
+                            <path d="M36 56 L29 18 L63 36 Z" fill="#E3A145" stroke="#4A3531" stroke-width="3.6" stroke-linejoin="round"/>
+                            <path d="M39 50 L35 26 L56 38 Z" fill="#FFB3C6"/>
+                            <path d="M124 56 L131 18 L97 36 Z" fill="#E3A145" stroke="#4A3531" stroke-width="3.6" stroke-linejoin="round"/>
+                            <path d="M121 50 L125 26 L104 38 Z" fill="#FFB3C6"/>
+                            <!-- 커다랗고 찹쌀떡처럼 동글동글한 머리 -->
+                            <ellipse cx="80" cy="64" rx="48" ry="38" fill="#F8CD82" stroke="#4A3531" stroke-width="3.6"/>
+                            <!-- 이마 치즈 줄무늬 -->
+                            <path d="M80 27 L80 39 M69 29 L71 38 M91 29 L89 38" stroke="#D97E34" stroke-width="3.6" stroke-linecap="round"/>
+                            <!-- 통통한 핑크 볼살 -->
+                            <ellipse cx="47" cy="72" rx="8.5" ry="5" fill="#FF8FAB" opacity="0.62"/>
+                            <ellipse cx="113" cy="72" rx="8.5" ry="5" fill="#FF8FAB" opacity="0.62"/>
+                            <!-- 반짝이는 하이라이트 왕눈 (기본) -->
+                            <g id="kooni-eyes-normal">
+                                <circle cx="59" cy="61" r="7.2" fill="#4A3531"/>
+                                <circle cx="56.5" cy="58.5" r="2.7" fill="#FFFFFF"/>
+                                <circle cx="61.5" cy="63.5" r="1.2" fill="#FFFFFF"/>
+                                <circle cx="101" cy="61" r="7.2" fill="#4A3531"/>
+                                <circle cx="98.5" cy="58.5" r="2.7" fill="#FFFFFF"/>
+                                <circle cx="103.5" cy="63.5" r="1.2" fill="#FFFFFF"/>
+                                <path d="M51 49 L65 52" stroke="#4A3531" stroke-width="2.8" stroke-linecap="round"/>
+                                <path d="M109 49 L95 52" stroke="#4A3531" stroke-width="2.8" stroke-linecap="round"/>
+                            </g>
+                            <!-- 반달 웃음 눈 -->
+                            <g id="kooni-eyes-happy" class="hidden">
+                                <path d="M51 62 Q59 52 67 62" fill="none" stroke="#4A3531" stroke-width="3.8" stroke-linecap="round"/>
+                                <path d="M93 62 Q101 52 109 62" fill="none" stroke="#4A3531" stroke-width="3.8" stroke-linecap="round"/>
+                            </g>
+                            <!-- 새근새근 감은 눈 -->
+                            <g id="kooni-eyes-sleep" class="hidden">
+                                <path d="M51 60 Q59 68 67 60" fill="none" stroke="#4A3531" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M93 60 Q101 68 109 60" fill="none" stroke="#4A3531" stroke-width="3.5" stroke-linecap="round"/>
+                            </g>
+                            <!-- 작은 하트 코 & 앙증맞은 ω 입매 -->
+                            <polygon points="77,68 83,68 80,72" fill="#FF5D8F"/>
+                            <path d="M71 75 Q75.5 80 80 74 Q84.5 80 89 75" fill="none" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
+                            <!-- 짧은 수염 -->
+                            <path d="M34 63 L21 60 M34 70 L21 71 M126 63 L139 60 M126 70 L139 71" stroke="#4A3531" stroke-width="2.4" stroke-linecap="round"/>
+
+                            <!-- [코스튬 슬롯: 하트 선글라스 (눈 위)] -->
+                            <g id="kooni-acc-glasses" class="hidden">
+                                <path d="M44 56 C44 50 53 50 59 55 C65 50 74 50 74 56 C74 65 59 73 59 73 C59 73 44 65 44 56 Z" fill="#48CAE4" stroke="#4A3531" stroke-width="2.6"/>
+                                <path d="M86 56 C86 50 95 50 101 55 C107 50 116 50 116 56 C116 65 101 73 101 73 C101 73 86 65 86 56 Z" fill="#48CAE4" stroke="#4A3531" stroke-width="2.6"/>
+                                <line x1="74" y1="58" x2="86" y2="58" stroke="#4A3531" stroke-width="3"/>
+                                <line x1="49" y1="55" x2="54" y2="59" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="91" y1="55" x2="96" y2="59" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 골드 왕관 (머리 위)] -->
+                            <g id="kooni-acc-crown" transform="translate(80, 22)" class="hidden">
+                                <polygon points="-17,6 -20,-12 -8,-2 0,-16 8,-2 20,-12 17,6" fill="#FFD166" stroke="#4A3531" stroke-width="2.6" stroke-linejoin="round"/>
+                                <circle cx="0" cy="-3" r="3" fill="#FF5D8F"/>
+                                <circle cx="-11" cy="0" r="2.2" fill="#48CAE4"/>
+                                <circle cx="11" cy="0" r="2.2" fill="#48CAE4"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 딸기 베레모 (머리 위)] -->
+                            <g id="kooni-acc-beret" transform="translate(82, 24)" class="hidden">
+                                <ellipse cx="0" cy="0" rx="26" ry="12" fill="#FF5D8F" stroke="#4A3531" stroke-width="2.6"/>
+                                <circle cx="-10" cy="-2" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="2" cy="-4" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="13" cy="-1" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="-4" cy="4" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="8" cy="4" r="1.4" fill="#FFF3B0"/>
+                                <path d="M-8 -11 L0 -7 L8 -11 L4 -14 L0 -11 L-4 -14 Z" fill="#52B788" stroke="#4A3531" stroke-width="1.8"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 벚꽃 꽃핀 (왼쪽 귀 옆)] -->
+                            <g id="kooni-acc-flower" transform="translate(46, 30)" class="hidden">
+                                <circle cx="0" cy="-6" r="5" fill="#FFB3C6" stroke="#4A3531" stroke-width="1.8"/>
+                                <circle cx="6" cy="-2" r="5" fill="#FFB3C6" stroke="#4A3531" stroke-width="1.8"/>
+                                <circle cx="4" cy="5" r="5" fill="#FFB3C6" stroke="#4A3531" stroke-width="1.8"/>
+                                <circle cx="-4" cy="5" r="5" fill="#FFB3C6" stroke="#4A3531" stroke-width="1.8"/>
+                                <circle cx="-6" cy="-2" r="5" fill="#FFB3C6" stroke="#4A3531" stroke-width="1.8"/>
+                                <circle cx="0" cy="0" r="3.5" fill="#FFD166"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 여동생 고양이: 체리 (여아, 아담한 다크 고등어삼색냥 + 실시간 착용 코스튬 슬롯)
+                 ========================================================= -->
+            <div id="actor-cherry" onclick="onCatTap(event, 'cherry')" class="room-cat-actor" style="z-index: 13;">
+                <div id="cherry-bubble" class="head-bubble">
+                    오빠~ 나 딸기 간식 먹고 싶어! 🍓
+                </div>
+                <div id="cherry-flip" class="cat-flip-wrapper">
+                    <div id="target-ring-cherry" class="cat-target-ring" style="width: 100px; height: 100px;"></div>
+                    <div id="cherry-sprite" class="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center cat-walking" style="animation-delay: 0.2s;">
+                        <svg viewBox="0 0 160 155" class="w-full h-full overflow-visible">
+                            <!-- 바닥 그림자 -->
+                            <ellipse cx="80" cy="143" rx="34" ry="6.5" fill="#D4AE98" opacity="0.55"/>
+
+                            <!-- [코스튬 슬롯: 미니 천사 날개 (등 뒤)] -->
+                            <g id="cherry-acc-wings" class="angel-wing-anim hidden">
+                                <path d="M52 96 C26 76 16 94 28 106 C20 112 32 122 50 112 Z" fill="#FFFFFF" stroke="#FF8FAB" stroke-width="2.6" stroke-linejoin="round"/>
+                                <path d="M108 96 C134 76 144 94 132 106 C140 112 128 122 110 112 Z" fill="#FFFFFF" stroke="#FF8FAB" stroke-width="2.6" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- 다크 차콜 & 테라코타 끝포인트 꼬리 -->
+                            <g class="cat-tail">
+                                <path d="M50 116 Q16 102 22 74 Q26 62 36 71 Q31 92 54 106" fill="#272225" stroke="#1C181A" stroke-width="3.6" stroke-linecap="round"/>
+                                <circle cx="25" cy="73" r="6" fill="#C45B33"/>
+                            </g>
+                            <!-- 스모키 차콜 뒷발 -->
+                            <ellipse class="paw-bl" cx="63" cy="133" rx="8" ry="7.5" fill="#3A3337" stroke="#1C181A" stroke-width="3.2"/>
+                            <ellipse class="paw-br" cx="97" cy="133" rx="8" ry="7.5" fill="#3A3337" stroke="#1C181A" stroke-width="3.2"/>
+                            <!-- 아담한 스모키 다크 차콜 몸통 -->
+                            <path d="M50 130 C46 101 56 89 80 89 C104 89 114 101 110 130 Z" fill="#4F464B" stroke="#1C181A" stroke-width="3.6" stroke-linejoin="round"/>
+                            <!-- 가슴 크림 포인트 -->
+                            <ellipse cx="80" cy="111" rx="14" ry="11" fill="#EAE0DC"/>
+                            <!-- 왼쪽 짙은 블랙 차콜 고등어 줄무늬 패치 -->
+                            <path d="M51 99 Q66 97 64 119 Q53 121 50 114 Z" fill="#272225"/>
+                            <path d="M53 105 L61 106 M52 111 L60 112" stroke="#141113" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- 오른쪽 깊은 테라코타 오렌지 삼색 패치 -->
+                            <path d="M109 101 Q94 99 96 120 Q106 121 109 114 Z" fill="#C45B33"/>
+
+                            <!-- 목 딸기우유 핑크 리본 (왕리본 착용 시 더 커짐) -->
+                            <g id="cherry-neck-ribbon">
+                                <polygon points="80,95 65,87 65,103" fill="#FF8FAB" stroke="#1C181A" stroke-width="2.6" stroke-linejoin="round"/>
+                                <polygon points="80,95 95,87 95,103" fill="#FF8FAB" stroke="#1C181A" stroke-width="2.6" stroke-linejoin="round"/>
+                                <circle cx="80" cy="95" r="4.8" fill="#FF5D8F" stroke="#1C181A" stroke-width="2.6"/>
+                            </g>
+
+                            <!-- 하얀 찹쌀떡 양말 앞발 -->
+                            <ellipse class="paw-fl" cx="68" cy="135" rx="8.5" ry="7" fill="#F5ECE8" stroke="#1C181A" stroke-width="3.2"/>
+                            <ellipse class="paw-fr" cx="92" cy="135" rx="8.5" ry="7" fill="#F5ECE8" stroke="#1C181A" stroke-width="3.2"/>
+                            <!-- 왼쪽 귀 (짙은 블랙 차콜 고등어) -->
+                            <path d="M36 56 L29 18 L63 36 Z" fill="#272225" stroke="#1C181A" stroke-width="3.6" stroke-linejoin="round"/>
+                            <path d="M39 50 L35 26 L56 38 Z" fill="#FFA3BA"/>
+                            <!-- 오른쪽 귀 (깊은 테라코타 오렌지 삼색) -->
+                            <path d="M124 56 L131 18 L97 36 Z" fill="#C45B33" stroke="#1C181A" stroke-width="3.6" stroke-linejoin="round"/>
+                            <path d="M121 50 L125 26 L104 38 Z" fill="#FFA3BA"/>
+                            <!-- 커다란 치비 머리 (스모키 다크 차콜 바탕) -->
+                            <ellipse cx="80" cy="64" rx="47" ry="37" fill="#4F464B" stroke="#1C181A" stroke-width="3.6"/>
+                            <!-- 입가·볼 주변 부드러운 크림 하이라이트 -->
+                            <ellipse cx="80" cy="73" rx="25" ry="17" fill="#EAE0DC"/>
+                            <!-- 얼굴 왼쪽 짙은 블랙 차콜 고등어 태비 줄무늬 패치 -->
+                            <path d="M35 58 Q44 33 70 29 Q68 53 45 64 Z" fill="#272225"/>
+                            <path d="M43 42 L57 46 M39 49 L53 53 M42 56 L52 59" stroke="#120F11" stroke-width="2.6" stroke-linecap="round"/>
+                            <!-- 얼굴 오른쪽 깊은 테라코타 오렌지 삼색 패치 -->
+                            <path d="M125 58 Q116 33 90 29 Q92 53 115 64 Z" fill="#C45B33"/>
+                            <!-- 이마 고등어 M자 줄무늬 -->
+                            <path d="M80 28 L80 39 M73 30 L75 38 M87 30 L85 38" stroke="#171315" stroke-width="2.8" stroke-linecap="round"/>
+                            <!-- 머리 외곽선 마감 -->
+                            <ellipse cx="80" cy="64" rx="47" ry="37" fill="none" stroke="#1C181A" stroke-width="3.6"/>
+                            <!-- 오른쪽 귀 옆 기본 딸기우유 핑크 리본 -->
+                            <g id="cherry-ear-bow" transform="translate(111, 27) rotate(22)">
+                                <polygon points="0,0 -12,-8 -12,8" fill="#FF8FAB" stroke="#1C181A" stroke-width="2.5" stroke-linejoin="round"/>
+                                <polygon points="0,0 12,-8 12,8" fill="#FF8FAB" stroke="#1C181A" stroke-width="2.5" stroke-linejoin="round"/>
+                                <circle cx="0" cy="0" r="4.2" fill="#FFE5EC" stroke="#1C181A" stroke-width="2.2"/>
+                            </g>
+                            <!-- 사랑스러운 핑크 볼살 -->
+                            <ellipse cx="48" cy="72" rx="8.5" ry="5" fill="#FF8FAB" opacity="0.85"/>
+                            <ellipse cx="112" cy="72" rx="8.5" ry="5" fill="#FF8FAB" opacity="0.85"/>
+                            <!-- 초롱초롱 왕눈 + 속눈썹 디테일 -->
+                            <g id="cherry-eyes-normal">
+                                <circle cx="59" cy="61" r="7.4" fill="#171315"/>
+                                <circle cx="56.3" cy="58.3" r="2.8" fill="#FFFFFF"/>
+                                <circle cx="61.5" cy="63.5" r="1.2" fill="#FFFFFF"/>
+                                <path d="M49 56 L54 58 M51 52 L56 55" stroke="#171315" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="101" cy="61" r="7.4" fill="#171315"/>
+                                <circle cx="98.3" cy="58.3" r="2.8" fill="#FFFFFF"/>
+                                <circle cx="103.5" cy="63.5" r="1.2" fill="#FFFFFF"/>
+                                <path d="M111 56 L106 58 M109 52 L104 55" stroke="#171315" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                            <!-- 반달 웃음 눈 -->
+                            <g id="cherry-eyes-happy" class="hidden">
+                                <path d="M51 62 Q59 52 67 62" fill="none" stroke="#171315" stroke-width="3.8" stroke-linecap="round"/>
+                                <path d="M93 62 Q101 52 109 62" fill="none" stroke="#171315" stroke-width="3.8" stroke-linecap="round"/>
+                            </g>
+                            <!-- 새근새근 감은 눈 -->
+                            <g id="cherry-eyes-sleep" class="hidden">
+                                <path d="M51 60 Q59 68 67 60" fill="none" stroke="#171315" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M93 60 Q101 68 109 60" fill="none" stroke="#171315" stroke-width="3.5" stroke-linecap="round"/>
+                            </g>
+                            <!-- 핑크 하트 코 & ω 입매 -->
+                            <polygon points="77,68 83,68 80,72" fill="#FF5D8F"/>
+                            <path d="M71 75 Q75.5 80 80 74 Q84.5 80 89 75" fill="none" stroke="#1C181A" stroke-width="3" stroke-linecap="round"/>
+                            <!-- 짧은 수염 -->
+                            <path d="M34 63 L21 60 M34 70 L21 71 M126 63 L139 60 M126 70 L139 71" stroke="#1C181A" stroke-width="2.4" stroke-linecap="round"/>
+
+                            <!-- [코스튬 슬롯: 하트 선글라스 (눈 위)] -->
+                            <g id="cherry-acc-glasses" class="hidden">
+                                <path d="M44 56 C44 50 53 50 59 55 C65 50 74 50 74 56 C74 65 59 73 59 73 C59 73 44 65 44 56 Z" fill="#FF7597" stroke="#1C181A" stroke-width="2.6"/>
+                                <path d="M86 56 C86 50 95 50 101 55 C107 50 116 50 116 56 C116 65 101 73 101 73 C101 73 86 65 86 56 Z" fill="#FF7597" stroke="#1C181A" stroke-width="2.6"/>
+                                <line x1="74" y1="58" x2="86" y2="58" stroke="#1C181A" stroke-width="3"/>
+                                <line x1="49" y1="55" x2="54" y2="59" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="91" y1="55" x2="96" y2="59" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 골드 왕관 (머리 위)] -->
+                            <g id="cherry-acc-crown" transform="translate(80, 22)" class="hidden">
+                                <polygon points="-17,6 -20,-12 -8,-2 0,-16 8,-2 20,-12 17,6" fill="#FFD166" stroke="#1C181A" stroke-width="2.6" stroke-linejoin="round"/>
+                                <circle cx="0" cy="-3" r="3" fill="#FF5D8F"/>
+                                <circle cx="-11" cy="0" r="2.2" fill="#FF8FAB"/>
+                                <circle cx="11" cy="0" r="2.2" fill="#FF8FAB"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 딸기 베레모 (머리 위)] -->
+                            <g id="cherry-acc-beret" transform="translate(80, 24)" class="hidden">
+                                <ellipse cx="0" cy="0" rx="26" ry="12" fill="#FF5D8F" stroke="#1C181A" stroke-width="2.6"/>
+                                <circle cx="-10" cy="-2" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="2" cy="-4" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="13" cy="-1" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="-4" cy="4" r="1.4" fill="#FFF3B0"/>
+                                <circle cx="8" cy="4" r="1.4" fill="#FFF3B0"/>
+                                <path d="M-8 -11 L0 -7 L8 -11 L4 -14 L0 -11 L-4 -14 Z" fill="#52B788" stroke="#1C181A" stroke-width="1.8"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 딸기 왕리본 (목 & 귀 강조)] -->
+                            <g id="cherry-acc-bowtie" class="hidden">
+                                <polygon points="80,96 58,84 58,108" fill="#FF5D8F" stroke="#1C181A" stroke-width="2.8" stroke-linejoin="round"/>
+                                <polygon points="80,96 102,84 102,108" fill="#FF5D8F" stroke="#1C181A" stroke-width="2.8" stroke-linejoin="round"/>
+                                <circle cx="80" cy="96" r="6" fill="#FFF3B0" stroke="#1C181A" stroke-width="2.6"/>
+                            </g>
+
+                            <!-- [코스튬 슬롯: 벚꽃 꽃핀 (왼쪽 귀 옆)] -->
+                            <g id="cherry-acc-flower" transform="translate(46, 30)" class="hidden">
+                                <circle cx="0" cy="-6" r="5" fill="#FFE5EC" stroke="#1C181A" stroke-width="1.8"/>
+                                <circle cx="6" cy="-2" r="5" fill="#FFE5EC" stroke="#1C181A" stroke-width="1.8"/>
+                                <circle cx="4" cy="5" r="5" fill="#FFE5EC" stroke="#1C181A" stroke-width="1.8"/>
+                                <circle cx="-4" cy="5" r="5" fill="#FFE5EC" stroke="#1C181A" stroke-width="1.8"/>
+                                <circle cx="-6" cy="-2" r="5" fill="#FFE5EC" stroke="#1C181A" stroke-width="1.8"/>
+                                <circle cx="0" cy="0" r="3.5" fill="#FF5D8F"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. 하단 통합 카드 (4개 탭: 🧺 드래그 돌봄 / 👗 냥이 꾸미기 / 🛋️ 캣룸 꾸미기 / ✏️ 직접 입력·수정)
+             ================================================================= -->
+        <section class="pink-card p-2.5 sm:p-3 flex flex-col gap-2 h-[38dvh] min-h-[235px] max-h-[300px] shrink-0">
+            <!-- 4단 탭 네비게이션 -->
+            <div class="grid grid-cols-4 gap-1 bg-white/85 p-1 rounded-2xl border border-[#FFB3C6] shrink-0">
+                <button id="tab-btn-care" type="button" onclick="switchTab('care')"
+                    class="font-jua text-[11px] sm:text-xs py-1.5 rounded-xl bg-[#FF5D8F] text-white shadow-sm transition">
+                    🧺 돌봄
+                </button>
+                <button id="tab-btn-dress" type="button" onclick="switchTab('dress')"
+                    class="font-jua text-[11px] sm:text-xs py-1.5 rounded-xl text-[#4A3531] hover:bg-[#FFEBF0] transition">
+                    👗 냥이꾸미기
+                </button>
+                <button id="tab-btn-furniture" type="button" onclick="switchTab('furniture')"
+                    class="font-jua text-[11px] sm:text-xs py-1.5 rounded-xl text-[#4A3531] hover:bg-[#FFEBF0] transition">
+                    🛋️ 방꾸미기
+                </button>
+                <button id="tab-btn-custom" type="button" onclick="switchTab('custom')"
+                    class="font-jua text-[11px] sm:text-xs py-1.5 rounded-xl text-[#4A3531] hover:bg-[#FFEBF0] transition">
+                    ✏️ 입력·수정
+                </button>
+            </div>
+
+            <!-- =============================================================
+                 탭 1: 🧺 드래그 돌봄 (5종 드래그 트레이 + 상태 미니 바)
+                 ============================================================= -->
+            <div id="panel-care" class="flex-1 flex flex-col justify-between gap-2 min-h-0">
+                <!-- 상태 미니 바 -->
+                <div class="bg-[#FFFDF9] border-2 border-[#FFB3C6] rounded-2xl px-2.5 py-2 grid grid-cols-3 gap-2 shrink-0">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-bold text-[#4A3531]">
+                            <span>🍚 포만감</span>
+                            <span id="stat-fullness-txt" class="text-[#FF5D8F]">80%</span>
+                        </div>
+                        <div class="w-full h-2 bg-[#FFEBF0] rounded-full overflow-hidden border border-[#FFD6E0] mt-0.5">
+                            <div id="stat-fullness-bar" class="h-full bg-[#FFB703] rounded-full transition-all duration-300" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-bold text-[#4A3531]">
+                            <span>💖 행복도</span>
+                            <span id="stat-happy-txt" class="text-[#FF5D8F]">85%</span>
+                        </div>
+                        <div class="w-full h-2 bg-[#FFEBF0] rounded-full overflow-hidden border border-[#FFD6E0] mt-0.5">
+                            <div id="stat-happy-bar" class="h-full bg-[#FF5D8F] rounded-full transition-all duration-300" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-bold text-[#4A3531]">
+                            <span>🐾 친밀도</span>
+                            <span id="stat-bond-txt" class="text-[#FF5D8F]">70%</span>
+                        </div>
+                        <div class="w-full h-2 bg-[#FFEBF0] rounded-full overflow-hidden border border-[#FFD6E0] mt-0.5">
+                            <div id="stat-bond-bar" class="h-full bg-[#7EC8E3] rounded-full transition-all duration-300" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5종 드래그 아이템 트레이 -->
+                <div class="flex-1 flex flex-col justify-center gap-1.5">
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <div id="drag-card-feed" data-care="feed" data-icon="🍚" data-label="밥그릇"
+                            class="drag-item-card py-2.5 px-1 flex flex-col items-center justify-center">
+                            <span class="text-2xl sm:text-[26px] leading-none pointer-events-none">🍚</span>
+                            <span class="font-jua text-[11px] sm:text-xs text-[#4A3531] mt-1.5 pointer-events-none">밥그릇</span>
+                        </div>
+
+                        <div id="drag-card-treat" data-care="treat" data-icon="🍓" data-label="딸기간식"
+                            class="drag-item-card py-2.5 px-1 flex flex-col items-center justify-center">
+                            <span class="text-2xl sm:text-[26px] leading-none pointer-events-none">🍓</span>
+                            <span class="font-jua text-[11px] sm:text-xs text-[#4A3531] mt-1.5 pointer-events-none">딸기간식</span>
+                        </div>
+
+                        <div id="drag-card-play" data-care="play" data-icon="🧶" data-label="낚싯대"
+                            class="drag-item-card py-2.5 px-1 flex flex-col items-center justify-center">
+                            <span class="text-2xl sm:text-[26px] leading-none pointer-events-none">🧶</span>
+                            <span class="font-jua text-[11px] sm:text-xs text-[#4A3531] mt-1.5 pointer-events-none">낚싯대</span>
+                        </div>
+
+                        <div id="drag-card-pet" data-care="pet" data-icon="🖐️" data-label="쓰담손길"
+                            class="drag-item-card py-2.5 px-1 flex flex-col items-center justify-center">
+                            <span class="text-2xl sm:text-[26px] leading-none pointer-events-none">🖐️</span>
+                            <span class="font-jua text-[11px] sm:text-xs text-[#4A3531] mt-1.5 pointer-events-none">쓰담손길</span>
+                        </div>
+
+                        <div id="drag-card-sleep" data-care="sleep" data-icon="💤" data-label="포근담요"
+                            class="drag-item-card py-2.5 px-1 flex flex-col items-center justify-center">
+                            <span class="text-2xl sm:text-[26px] leading-none pointer-events-none">💤</span>
+                            <span class="font-jua text-[11px] sm:text-xs text-[#4A3531] mt-1.5 pointer-events-none">포근담요</span>
+                        </div>
+                    </div>
+
+                    <p class="text-center text-[11px] font-bold text-[#846A65] bg-white/75 rounded-full py-1 px-2 border border-[#FFB3C6]/60">
+                        ✨ 아이콘을 꾹 눌러 방 안의 <span class="text-[#FF477E]">쿠니</span>나 <span class="text-[#FF477E]">체리</span> 위에 놓아주세요!
+                    </p>
+                </div>
+            </div>
+
+            <!-- =============================================================
+                 탭 2: 👗 냥이 꾸미기 (쿠니 / 체리 선택 후 코인으로 코스튬 구매 & 착용)
+                 ============================================================= -->
+            <div id="panel-dress" class="flex-1 hidden flex-col gap-1.5 min-h-0">
+                <!-- 쿠니 / 체리 옷장 대상 전환 바 -->
+                <div class="flex items-center justify-between gap-1.5 bg-[#FFFDF9] border border-[#FFB3C6] rounded-xl px-2 py-1 shrink-0">
+                    <div class="flex items-center gap-1">
+                        <button id="dress-target-kooni" type="button" onclick="selectDressTarget('kooni')"
+                            class="font-jua text-xs px-2.5 py-1 rounded-lg bg-[#7EC8E3] text-white shadow-sm transition">
+                            👦🏻 오빠 쿠니
+                        </button>
+                        <button id="dress-target-cherry" type="button" onclick="selectDressTarget('cherry')"
+                            class="font-jua text-xs px-2.5 py-1 rounded-lg bg-[#FFEBF0] text-[#4A3531] transition">
+                            👧🏻 여동생 체리
+                        </button>
+                    </div>
+                    <span id="dress-bonus-badge" class="text-[10px] font-bold text-[#FF477E]">
+                        ✨ 착용 보너스 +0/초
+                    </span>
+                </div>
+
+                <!-- 코스튬 아이템 그리드 -->
+                <div id="dress-grid" class="drawer-scroll flex-1 grid grid-cols-2 gap-1.5 pr-0.5 content-start"></div>
+            </div>
+
+            <!-- =============================================================
+                 탭 3: 🛋️ 방꾸미기 (가구 업그레이드 & 자동 코인 증가)
+                 ============================================================= -->
+            <div id="panel-furniture" class="drawer-scroll flex-1 pr-0.5 hidden grid-cols-2 gap-2 content-start"></div>
+
+            <!-- =============================================================
+                 탭 4: ✏️ 직접 입력·수정 (글자 말풍선 대사 + 숫자 목표·카운트)
+                 ============================================================= -->
+            <div id="panel-custom" class="drawer-scroll flex-1 pr-0.5 hidden flex-col gap-2">
+                <form id="custom-entry-form" onsubmit="handleCustomSubmit(event)"
+                    class="bg-[#FFFDF9] border-2 border-[#FFB3C6] rounded-2xl p-2 flex flex-col gap-1.5 shrink-0">
+                    <div class="flex gap-1.5">
+                        <select id="custom-type-select" aria-label="항목 종류"
+                            class="bg-[#FFEBF0] border border-[#FF8FAB] rounded-xl px-2 py-1.5 text-xs font-jua text-[#4A3531] outline-none shrink-0">
+                            <option value="speech">💬 말풍선 대사</option>
+                            <option value="goal">🎯 숫자 목표·카운트</option>
+                        </select>
+                        <input id="custom-text-input" type="text" maxlength="24" required
+                            placeholder="글자 입력 (예: 중3 화이팅냥!)"
+                            class="flex-1 min-w-0 bg-white border border-[#FFD6E0] focus:border-[#FF8FAB] rounded-xl px-2.5 py-1.5 text-xs outline-none text-[#4A3531]">
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <div class="flex items-center gap-1 bg-[#FFF8E7] border border-[#F4D58D] rounded-xl px-2.5 py-1 flex-1">
+                            <span class="text-[11px] font-bold text-[#846A65] shrink-0">숫자:</span>
+                            <input id="custom-num-input" type="number" min="1" max="999999" value="30" required
+                                aria-label="숫자 입력"
+                                class="w-full bg-transparent text-xs font-jua text-[#4A3531] outline-none">
+                        </div>
+                        <button id="custom-submit-btn" type="submit"
+                            class="pastel-pink-btn font-jua text-xs px-3.5 py-1.5 shrink-0">
+                            + 추가
+                        </button>
+                        <button id="custom-cancel-btn" type="button" onclick="cancelCustomEdit()"
+                            class="hidden pastel-btn font-jua text-xs px-2.5 py-1.5 shrink-0">
+                            취소
+                        </button>
+                    </div>
+                </form>
+
+                <ul id="custom-entry-list" class="flex flex-col gap-1.5"></ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 상단 토스트 메시지 -->
+    <div id="toast-banner" class="fixed top-14 left-1/2 -translate-x-1/2 bg-[#4A3531] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none -translate-y-2 z-50 whitespace-nowrap max-w-[92vw] truncate">
+        알림
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. Web Audio API 내장 사운드 합성기 (외부 오디오 URL 없음)
+           ========================================================================== */
+        const SoundFX = {
+            ctx: null,
+            muted: false,
+
+            init() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return false;
+                    if (!this.ctx) {
+                        this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            },
+
+            // 기본 UI 클릭 / 아이템 집기음
+            playPickup(freq = 780) {
+                if (this.muted || !this.init()) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.32, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.075);
+                } catch (e) {}
+            },
+
+            // 드래그 중 고양이 위 타겟팅 틱
+            playTargetTick() {
+                if (this.muted || !this.init()) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(1120, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.045);
+                } catch (e) {}
+            },
+
+            // 옷 갈아입기 / 아이템 착용 챠임벨
+            playDressChime() {
+                if (this.muted || !this.init()) return;
+                try {
+                    [880, 1174.66].forEach((freq, idx) => {
+                        const now = this.ctx.currentTime + idx * 0.065;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.13, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.17);
+                    });
+                } catch (e) {}
+            },
+
+            // 성별 맞춘 고양이 야옹 (쿠니: 낮은 톤 / 체리: 높고 앙증맞은 톤)
+            playMeow(isCherry = false) {
+                if (this.muted || !this.init()) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    const base = isCherry ? 640 : 480;
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(base, now);
+                    osc.frequency.exponentialRampToValueAtTime(base * 1.56, now + 0.11);
+                    osc.frequency.exponentialRampToValueAtTime(base * 0.90, now + 0.29);
+
+                    gain.gain.setValueAtTime(0.01, now);
+                    gain.gain.linearRampToValueAtTime(0.15, now + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.31);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } catch (e) {}
+            },
+
+            // 돌봄 완료 / 딱 맞았어요 / 레벨업 팡파레
+            playFanfare() {
+                if (this.muted || !this.init()) return;
+                try {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                        const now = this.ctx.currentTime + i * 0.075;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.14, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.22);
+                    });
+                } catch (e) {}
+            }
+        };
+
+        /* ==========================================================================
+           2. 게임 상태 및 코스튬/가구 메타데이터
+           ========================================================================== */
+        const STORAGE_KEY = 'kooni_cherry_wardrobe_v1';
+
+        const COSTUME_META = [
+            { id: 'crown', slot: 'hat', icon: '👑', kooniName: '골드 왕관', cherryName: '프린세스 왕관', cost: 80, rateBonus: 2 },
+            { id: 'beret', slot: 'hat', icon: '🍓', kooniName: '딸기 베레모', cherryName: '딸기 베레모', cost: 110, rateBonus: 3 },
+            { id: 'flower', slot: 'pin', icon: '🌸', kooniName: '벚꽃 꽃핀', cherryName: '벚꽃 꽃핀', cost: 65, rateBonus: 1 },
+            { id: 'bowtie', slot: 'neck', icon: '🎀', kooniName: '체크 나비넥타이', cherryName: '딸기 왕리본', cost: 95, rateBonus: 2 },
+            { id: 'glasses', slot: 'face', icon: '🕶️', kooniName: '블루 하트선글라스', cherryName: '핑크 하트선글라스', cost: 130, rateBonus: 3 },
+            { id: 'wings', slot: 'back', icon: '🪽', kooniName: '미니 천사날개', cherryName: '미니 천사날개', cost: 170, rateBonus: 4 }
+        ];
+
+        const FURNITURE_META = [
+            { id: 'bowl', name: '2단 냥냥 밥그릇', icon: '🍚', desc: '초당 코인 +2', baseCost: 45, rateAdd: 2, svgId: 'furn-bowl' },
+            { id: 'cushion', name: '딸기 방석 쿠션', icon: '🍓', desc: '초당 코인 +4', baseCost: 95, rateAdd: 4, svgId: 'furn-cushion' },
+            { id: 'tower', name: '원목 캣타워', icon: '🏰', desc: '초당 코인 +7', baseCost: 185, rateAdd: 7, svgId: 'furn-tower' },
+            { id: 'toy', name: '깃털 낚싯대 거치대', icon: '🪶', desc: '돌봄 보상 +5', baseCost: 130, careAdd: 5, svgId: 'furn-toy' }
+        ];
+
+        const defaultState = {
+            coins: 200,
+            houseLevel: 1,
+            houseXp: 0,
+            bondLevel: 1,
+            fullness: 80,
+            happiness: 85,
+            bondGauge: 70,
+            activeTab: 'care',
+            dressTarget: 'kooni',
+            ownedCostumes: {
+                kooni: [],
+                cherry: []
+            },
+            equippedCostumes: {
+                kooni: { hat: null, pin: null, neck: null, face: null, back: null },
+                cherry: { hat: null, pin: null, neck: null, face: null, back: null }
+            },
+            furniture: {
+                bowl: 1,
+                cushion: 0,
+                tower: 1,
+                toy: 0
+            },
+            customEntries: [
+                { id: 'ce1', type: 'speech', text: '중3 파이팅! 오늘도 최고다냥 🐾', num: 20, done: false },
+                { id: 'ce2', type: 'goal', text: '냥코인 모으기 목표', num: 500, done: false }
+            ]
+        };
+
+        let state = loadState();
+        let editingEntryId = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultState));
+                const p = JSON.parse(raw);
+                return {
+                    coins: typeof p.coins === 'number' ? p.coins : 200,
+                    houseLevel: typeof p.houseLevel === 'number' ? p.houseLevel : 1,
+                    houseXp: typeof p.houseXp === 'number' ? p.houseXp : 0,
+                    bondLevel: typeof p.bondLevel === 'number' ? p.bondLevel : 1,
+                    fullness: typeof p.fullness === 'number' ? p.fullness : 80,
+                    happiness: typeof p.happiness === 'number' ? p.happiness : 85,
+                    bondGauge: typeof p.bondGauge === 'number' ? p.bondGauge : 70,
+                    activeTab: ['care', 'dress', 'furniture', 'custom'].includes(p.activeTab) ? p.activeTab : 'care',
+                    dressTarget: ['kooni', 'cherry'].includes(p.dressTarget) ? p.dressTarget : 'kooni',
+                    ownedCostumes: {
+                        kooni: Array.isArray(p.ownedCostumes?.kooni) ? p.ownedCostumes.kooni : [],
+                        cherry: Array.isArray(p.ownedCostumes?.cherry) ? p.ownedCostumes.cherry : []
+                    },
+                    equippedCostumes: {
+                        kooni: { ...defaultState.equippedCostumes.kooni, ...(p.equippedCostumes?.kooni || {}) },
+                        cherry: { ...defaultState.equippedCostumes.cherry, ...(p.equippedCostumes?.cherry || {}) }
+                    },
+                    furniture: { ...defaultState.furniture, ...(p.furniture || {}) },
+                    customEntries: Array.isArray(p.customEntries) ? p.customEntries : defaultState.customEntries
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultState));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function getDressCoinBonus() {
+            let bonus = 0;
+            ['kooni', 'cherry'].forEach(catId => {
+                const eq = state.equippedCostumes[catId] || {};
+                Object.values(eq).forEach(itemId => {
+                    if (itemId) {
+                        const meta = COSTUME_META.find(c => c.id === itemId);
+                        if (meta) bonus += meta.rateBonus;
+                    }
+                });
+            });
+            return bonus;
+        }
+
+        function getAutoCoinRate() {
+            let rate = 2 + getDressCoinBonus();
+            FURNITURE_META.forEach(item => {
+                if (item.rateAdd) {
+                    rate += (state.furniture[item.id] || 0) * item.rateAdd;
+                }
+            });
+            return rate;
+        }
+
+        function getCareBonusPower() {
+            return (state.furniture.toy || 0) * 5;
+        }
+
+        function getFurnitureCost(item) {
+            const lv = state.furniture[item.id] || 0;
+            return Math.floor(item.baseCost * Math.pow(1.45, lv));
+        }
+
+        function toggleSound() {
+            SoundFX.muted = !SoundFX.muted;
+            const btn = document.getElementById('sound-toggle-btn');
+            if (btn) btn.textContent = SoundFX.muted ? '🔇' : '🔊';
+            if (!SoundFX.muted) SoundFX.playPickup(960);
+            showToast(SoundFX.muted ? '효과음을 껐어요 🔇' : '효과음을 켰어요 🔊');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast-banner');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('opacity-0', '-translate-y-2');
+            el.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100', 'translate-y-0');
+                el.classList.add('opacity-0', '-translate-y-2');
+            }, 2200);
+        }
+
+        function addHouseXp(amount) {
+            state.houseXp += amount;
+            const need = state.houseLevel * 100;
+            if (state.houseXp >= need) {
+                state.houseXp -= need;
+                state.houseLevel += 1;
+                state.bondLevel = Math.max(1, Math.floor((state.houseLevel + 1) / 2));
+                SoundFX.playFanfare();
+                showToast(`🎉 캣하우스 Lv.${state.houseLevel} 달성! 남매 친밀도 UP!`);
+            }
+        }
+
+        /* ==========================================================================
+           3. 방 안 산책 & 정방향 머리 위 말풍선
+           ========================================================================== */
+        const WANT_POOL = {
+            kooni: [
+                { type: 'feed', text: '🍚 밥 줘!' },
+                { type: 'treat', text: '🍓 딸기간식!' },
+                { type: 'play', text: '🧶 놀아줘!' },
+                { type: 'pet', text: '🖐️ 쓰담해줘!' },
+                { type: 'sleep', text: '💤 졸려요~' }
+            ],
+            cherry: [
+                { type: 'treat', text: '🍓 딸기간식!' },
+                { type: 'play', text: '🧶 놀아줘!' },
+                { type: 'pet', text: '🖐️ 쓰담해줘!' },
+                { type: 'feed', text: '🍚 밥 줘!' },
+                { type: 'sleep', text: '💤 졸려요~' }
+            ]
+        };
+
+        const SIBLING_CHATTER = {
+            kooni: [
+                '체리야, 오빠 옆에 꼭 붙어 있어! 🐾',
+                '동생 몫까지 듬직하게 챙길 거야냥!',
+                '체리 리본 오늘따라 더 귀엽다냥~ 🎀'
+            ],
+            cherry: [
+                '오빠~ 체리랑 같이 산책해요! 💕',
+                '쿠니 오빠가 세상에서 제일 좋아! 🐾',
+                '오빠 따라 쫄쫄쫄 걸어가는 중~ 🍓'
+            ]
+        };
+
+        const CARE_REACTIONS = {
+            kooni: {
+                feed: { anim: 'cat-eat', eyes: 'happy', emoji: '🍚', line: '냠냠! 오빠답게 든든히 먹었다냥! 🍚' },
+                treat: { anim: 'cat-joy', eyes: 'happy', emoji: '🍓', line: '우와 딸기 간식! 체리랑 나눠 먹을래! 🍓' },
+                play: { anim: 'cat-joy', eyes: 'happy', emoji: '🧶', line: '폴짝! 오빠 점프 실력 멋지지? 🧶' },
+                pet: { anim: 'cat-purr', eyes: 'happy', emoji: '💖', line: '골골골... 쓰담쓰담 최고다냥~ 💕' },
+                sleep: { anim: 'cat-nap', eyes: 'sleep', emoji: '💤', line: '포근한 담요 덮고 새근새근... Zzz 💤' }
+            },
+            cherry: {
+                feed: { anim: 'cat-eat', eyes: 'happy', emoji: '🍚', line: '냠냠~ 오빠보다 빨리 먹을 거예요! 🍚' },
+                treat: { anim: 'cat-joy', eyes: 'happy', emoji: '🍓', line: '꺄아! 체리가 제일 좋아하는 딸기 간식! 🍓' },
+                play: { anim: 'cat-joy', eyes: 'happy', emoji: '🧶', line: '우다다! 낚싯대 잡았다냥~ 🧶' },
+                pet: { anim: 'cat-purr', eyes: 'happy', emoji: '💖', line: '에헤헤~ 여동생 예뻐해 줘서 고마워요 🥰' },
+                sleep: { anim: 'cat-nap', eyes: 'sleep', emoji: '💤', line: '담요 속에서 새근새근 예쁜 꿈 꿀래요... Zzz 💤' }
+            }
+        };
+
+        const walkers = {
+            kooni: {
+                x: 0.30,
+                y: 0.64,
+                targetX: 0.68,
+                targetY: 0.72,
+                facingLeft: false,
+                state: 'walk',
+                stateTimer: 130,
+                speed: 0.0016,
+                currentWant: null,
+                wantTimer: 40
+            },
+            cherry: {
+                x: 0.70,
+                y: 0.75,
+                targetX: 0.28,
+                targetY: 0.64,
+                facingLeft: true,
+                state: 'walk',
+                stateTimer: 100,
+                speed: 0.0020,
+                currentWant: null,
+                wantTimer: 10
+            }
+        };
+
+        function assignCatBubble(catId) {
+            const w = walkers[catId];
+            const bubble = document.getElementById(`${catId}-bubble`);
+            if (!w || !bubble) return;
+
+            const roll = Math.random();
+            const customSpeeches = state.customEntries.filter(item => item.type === 'speech' && item.text.trim());
+
+            if (customSpeeches.length > 0 && roll < 0.25) {
+                const picked = customSpeeches[Math.floor(Math.random() * customSpeeches.length)];
+                w.currentWant = null;
+                bubble.textContent = `💬 ${picked.text}`;
+                bubble.classList.remove('want-active');
+                updateDragCardHighlights();
+                return;
+            }
+
+            if (roll < 0.45) {
+                const chats = SIBLING_CHATTER[catId];
+                w.currentWant = null;
+                bubble.textContent = chats[Math.floor(Math.random() * chats.length)];
+                bubble.classList.remove('want-active');
+                updateDragCardHighlights();
+                return;
+            }
+
+            const pool = WANT_POOL[catId];
+            const req = pool[Math.floor(Math.random() * pool.length)];
+            w.currentWant = req.type;
+            bubble.textContent = req.text;
+            bubble.classList.add('want-active');
+            updateDragCardHighlights();
+        }
+
+        function updateDragCardHighlights() {
+            const wants = new Set([walkers.kooni.currentWant, walkers.cherry.currentWant]);
+            ['feed', 'treat', 'play', 'pet', 'sleep'].forEach(type => {
+                const card = document.getElementById(`drag-card-${type}`);
+                if (!card) return;
+                card.classList.toggle('want-match', wants.has(type));
+            });
+        }
+
+        function startWalkAnimationLoop() {
+            assignCatBubble('kooni');
+            assignCatBubble('cherry');
+
+            function frame() {
+                const stage = document.getElementById('catRoomStage');
+                if (stage) {
+                    const rect = stage.getBoundingClientRect();
+                    const stageW = rect.width || 360;
+                    const stageH = rect.height || 260;
+
+                    ['kooni', 'cherry'].forEach(catId => {
+                        const w = walkers[catId];
+                        const actorEl = document.getElementById(`actor-${catId}`);
+                        const flipEl = document.getElementById(`${catId}-flip`);
+                        const spriteEl = document.getElementById(`${catId}-sprite`);
+                        if (!actorEl || !flipEl || !spriteEl) return;
+
+                        if (w.state !== 'action') {
+                            w.wantTimer--;
+                            if (w.wantTimer <= 0) {
+                                assignCatBubble(catId);
+                                w.wantTimer = 240 + Math.floor(Math.random() * 140);
+                            }
+                        }
+
+                        if (w.state === 'walk') {
+                            const dx = w.targetX - w.x;
+                            const dy = w.targetY - w.y;
+                            const dist = Math.hypot(dx, dy);
+
+                            if (dist < 0.02) {
+                                w.state = 'pause';
+                                w.stateTimer = 65 + Math.floor(Math.random() * 80);
+                                spriteEl.classList.remove('cat-walking');
+                                spriteEl.classList.add('cat-idle');
+                            } else {
+                                w.x += (dx / dist) * w.speed;
+                                w.y += (dy / dist) * (w.speed * 0.65);
+
+                                if (Math.abs(dx) > 0.004) {
+                                    w.facingLeft = dx < 0;
+                                }
+                                if (!spriteEl.classList.contains('cat-walking')) {
+                                    spriteEl.classList.remove('cat-idle');
+                                    spriteEl.classList.add('cat-walking');
+                                }
+                            }
+                        } else if (w.state === 'pause') {
+                            w.stateTimer--;
+                            if (w.stateTimer <= 0) {
+                                w.targetX = 0.16 + Math.random() * 0.68;
+                                w.targetY = 0.56 + Math.random() * 0.28;
+                                w.state = 'walk';
+                            }
+                        }
+
+                        const actorW = actorEl.offsetWidth || 105;
+                        const actorH = actorEl.offsetHeight || 120;
+                        const px = Math.max(6, Math.min(stageW - actorW - 6, w.x * stageW - actorW / 2));
+                        const py = Math.max(28, Math.min(stageH - actorH - 6, w.y * stageH - actorH * 0.65));
+
+                        actorEl.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+                        actorEl.style.zIndex = String(Math.floor(10 + w.y * 20));
+                        flipEl.style.transform = w.facingLeft ? 'scaleX(-1)' : 'scaleX(1)';
+                    });
+                }
+                requestAnimationFrame(frame);
+            }
+
+            requestAnimationFrame(frame);
+        }
+
+        /* ==========================================================================
+           4. Pointer Events 기반 드래그 앤 드롭 직접 돌봄 시스템
+           ========================================================================== */
+        let activeDrag = null;
+
+        function initDragAndDrop() {
+            const cards = document.querySelectorAll('.drag-item-card');
+            cards.forEach(card => {
+                card.addEventListener('pointerdown', onDragStart);
+            });
+
+            window.addEventListener('pointermove', onDragMove, { passive: false });
+            window.addEventListener('pointerup', onDragEnd);
+            window.addEventListener('pointercancel', onDragEnd);
+        }
+
+        function onDragStart(e) {
+            const card = e.currentTarget;
+            const careType = card.getAttribute('data-care');
+            const icon = card.getAttribute('data-icon');
+            const label = card.getAttribute('data-label');
+            if (!careType) return;
+
+            e.preventDefault();
+            SoundFX.playPickup(820);
+
+            activeDrag = {
+                careType,
+                sourceEl: card,
+                hoveredCat: null
+            };
+
+            card.classList.add('dragging-source');
+
+            const ghost = document.getElementById('drag-ghost');
+            const ghostIcon = document.getElementById('drag-ghost-icon');
+            const ghostLabel = document.getElementById('drag-ghost-label');
+            if (ghost && ghostIcon && ghostLabel) {
+                ghostIcon.textContent = icon;
+                ghostLabel.textContent = label;
+                ghost.classList.remove('hidden');
+                moveDragGhost(e.clientX, e.clientY);
+            }
+        }
+
+        function moveDragGhost(clientX, clientY) {
+            const ghost = document.getElementById('drag-ghost');
+            if (!ghost) return;
+            ghost.style.transform = `translate3d(${clientX - 32}px, ${clientY - 32}px, 0)`;
+        }
+
+        function findHoveredCat(clientX, clientY) {
+            let closestId = null;
+            let minDist = 84;
+
+            ['kooni', 'cherry'].forEach(catId => {
+                const sprite = document.getElementById(`${catId}-sprite`);
+                if (!sprite) return;
+                const rect = sprite.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dist = Math.hypot(clientX - cx, clientY - cy);
+                if (dist < minDist) {
+                    minDist = dist;
+                    closestId = catId;
+                }
+            });
+
+            return closestId;
+        }
+
+        function setTargetRing(catId) {
+            ['kooni', 'cherry'].forEach(id => {
+                const ring = document.getElementById(`target-ring-${id}`);
+                if (ring) {
+                    ring.classList.toggle('active', id === catId);
+                }
+            });
+        }
+
+        function onDragMove(e) {
+            if (!activeDrag) return;
+            e.preventDefault();
+            moveDragGhost(e.clientX, e.clientY);
+
+            const hitCat = findHoveredCat(e.clientX, e.clientY);
+            if (hitCat !== activeDrag.hoveredCat) {
+                activeDrag.hoveredCat = hitCat;
+                setTargetRing(hitCat);
+                if (hitCat) {
+                    SoundFX.playTargetTick();
+                }
+            }
+        }
+
+        function onDragEnd(e) {
+            if (!activeDrag) return;
+
+            const { careType, sourceEl } = activeDrag;
+            const droppedCat = findHoveredCat(e.clientX, e.clientY);
+
+            if (sourceEl) sourceEl.classList.remove('dragging-source');
+            setTargetRing(null);
+
+            const ghost = document.getElementById('drag-ghost');
+            if (ghost) {
+                ghost.classList.add('hidden');
+                ghost.style.transform = 'translate3d(-999px, -999px, 0)';
+            }
+
+            activeDrag = null;
+
+            if (droppedCat) {
+                applyCareToCat(droppedCat, careType);
+            } else {
+                SoundFX.playPickup(500);
+            }
+        }
+
+        /* ==========================================================================
+           5. 돌봄 적용 및 고양이 터치 인터랙션
+           ========================================================================== */
+        function applyCareToCat(catId, careType) {
+            const w = walkers[catId];
+            const sprite = document.getElementById(`${catId}-sprite`);
+            const actor = document.getElementById(`actor-${catId}`);
+            const bubble = document.getElementById(`${catId}-bubble`);
+            if (!w || !sprite || !actor) return;
+
+            const isMatch = (w.currentWant === careType);
+            const catName = catId === 'kooni' ? '쿠니' : '체리';
+            const reaction = CARE_REACTIONS[catId][careType] || CARE_REACTIONS[catId].pet;
+
+            if (careType === 'feed') state.fullness = Math.min(100, state.fullness + 18);
+            if (careType === 'treat') {
+                state.fullness = Math.min(100, state.fullness + 10);
+                state.happiness = Math.min(100, state.happiness + 14);
+            }
+            if (careType === 'play') state.happiness = Math.min(100, state.happiness + 18);
+            if (careType === 'pet') state.bondGauge = Math.min(100, state.bondGauge + 16);
+            if (careType === 'sleep') {
+                state.happiness = Math.min(100, state.happiness + 12);
+                state.fullness = Math.min(100, state.fullness + 6);
+            }
+            if (isMatch) {
+                state.bondGauge = Math.min(100, state.bondGauge + 10);
+            }
+
+            const baseCoin = 12 + getCareBonusPower();
+            const bonusCoin = isMatch ? 22 : 0;
+            const totalCoin = baseCoin + bonusCoin;
+            state.coins += totalCoin;
+            addHouseXp(isMatch ? 24 : 12);
+
+            SoundFX.playMeow(catId === 'cherry');
+            if (isMatch) {
+                setTimeout(() => SoundFX.playFanfare(), 140);
+                showToast(`✨ 딱 맞았어요! 보너스! ${catName} 기분 최고 (+${totalCoin}🪙)`);
+            } else {
+                showToast(`${reaction.emoji} ${catName} 돌봄 완료! (+${totalCoin}🪙)`);
+            }
+
+            if (bubble) {
+                bubble.textContent = isMatch ? `딱 맞았어! ${reaction.line}` : reaction.line;
+                bubble.classList.remove('want-active');
+            }
+            w.currentWant = null;
+            w.wantTimer = 260;
+            updateDragCardHighlights();
+
+            w.state = 'action';
+            setCatEyes(catId, reaction.eyes);
+
+            const baseClass = catId === 'kooni'
+                ? 'w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center'
+                : 'w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center';
+
+            sprite.className = baseClass;
+            void sprite.offsetWidth;
+            sprite.classList.add(reaction.anim);
+
+            spawnActorParticle(actor, isMatch ? `💖 +${totalCoin}🪙` : `${reaction.emoji} +${totalCoin}🪙`);
+            if (isMatch) {
+                setTimeout(() => spawnActorParticle(actor, '✨💕✨'), 180);
+            }
+
+            clearTimeout(sprite._resetTimer);
+            const duration = careType === 'sleep' ? 2300 : 1550;
+            sprite._resetTimer = setTimeout(() => {
+                setCatEyes(catId, 'normal');
+                w.state = 'walk';
+                sprite.className = `${baseClass} cat-walking`;
+            }, duration);
+
+            saveState();
+            updateAllUI();
+        }
+
+        function spawnActorParticle(actorEl, text) {
+            const p = document.createElement('span');
+            p.className = 'floating-particle text-[#FF477E] font-jua';
+            p.textContent = text;
+            p.style.left = '35%';
+            p.style.top = '18%';
+            actorEl.appendChild(p);
+            setTimeout(() => {
+                if (p.parentNode) p.remove();
+            }, 1020);
+        }
+
+        function handleRoomTap(e) {
+            const stage = document.getElementById('catRoomStage');
+            if (!stage) return;
+            const rect = stage.getBoundingClientRect();
+            const gain = 2;
+            state.coins += gain;
+            SoundFX.playPickup(1020);
+
+            const p = document.createElement('span');
+            p.className = 'floating-particle text-[#FF477E] font-jua';
+            p.textContent = `+${gain}🪙`;
+            p.style.left = `${Math.max(12, Math.min(rect.width - 50, e.clientX - rect.left - 14))}px`;
+            p.style.top = `${Math.max(24, Math.min(rect.height - 30, e.clientY - rect.top - 18))}px`;
+            stage.appendChild(p);
+            setTimeout(() => { if (p.parentNode) p.remove(); }, 1000);
+
+            updateHudUI();
+        }
+
+        function onCatTap(e, catId) {
+            e.stopPropagation();
+            const actor = document.getElementById(`actor-${catId}`);
+            const gain = 4 + Math.floor(state.houseLevel / 2);
+            state.coins += gain;
+            state.bondGauge = Math.min(100, state.bondGauge + 3);
+            addHouseXp(5);
+            SoundFX.playMeow(catId === 'cherry');
+            if (actor) spawnActorParticle(actor, `💕 +${gain}🪙`);
+            saveState();
+            updateAllUI();
+        }
+
+        function setCatEyes(catId, mode) {
+            const n = document.getElementById(`${catId}-eyes-normal`);
+            const h = document.getElementById(`${catId}-eyes-happy`);
+            const s = document.getElementById(`${catId}-eyes-sleep`);
+            if (n) n.classList.toggle('hidden', mode !== 'normal');
+            if (h) h.classList.toggle('hidden', mode !== 'happy');
+            if (s) s.classList.toggle('hidden', mode !== 'sleep');
+        }
+
+        setInterval(() => {
+            state.coins += getAutoCoinRate();
+            updateHudUI();
+            saveState();
+        }, 1000);
+
+        setInterval(() => {
+            state.fullness = Math.max(20, state.fullness - 1);
+            state.happiness = Math.max(25, state.happiness - 1);
+            updateStatusBars();
+        }, 12000);
+
+        /* ==========================================================================
+           6. 탭 2: 👗 냥이 꾸미기 (쿠니 & 체리 코인 옷장 및 실시간 SVG 착용)
+           ========================================================================== */
+        function selectDressTarget(catId) {
+            SoundFX.playPickup(860);
+            state.dressTarget = catId;
+            saveState();
+            renderDressPanel();
+        }
+
+        function handleDressItemAction(itemId) {
+            const catId = state.dressTarget;
+            const meta = COSTUME_META.find(c => c.id === itemId);
+            if (!meta) return;
+
+            const ownedList = state.ownedCostumes[catId] || [];
+            const isOwned = ownedList.includes(itemId);
+            const catName = catId === 'kooni' ? '쿠니' : '체리';
+            const itemName = catId === 'kooni' ? meta.kooniName : meta.cherryName;
+
+            if (!isOwned) {
+                if (state.coins < meta.cost) {
+                    SoundFX.playPickup(420);
+                    showToast(`냥코인이 부족해요! (필요: ${meta.cost}🪙) 돌봄으로 코인을 모아보세요!`);
+                    return;
+                }
+                state.coins -= meta.cost;
+                state.ownedCostumes[catId].push(itemId);
+                state.equippedCostumes[catId][meta.slot] = itemId;
+                addHouseXp(20);
+                SoundFX.playDressChime();
+                showToast(`✨ ${catName}에게 [${itemName}] 입히기 완료! (초당 +${meta.rateBonus}🪙)`);
+            } else {
+                const currentInSlot = state.equippedCostumes[catId][meta.slot];
+                if (currentInSlot === itemId) {
+                    state.equippedCostumes[catId][meta.slot] = null;
+                    SoundFX.playPickup(620);
+                    showToast(`${catName}의 [${itemName}] 착용을 해제했어요.`);
+                } else {
+                    state.equippedCostumes[catId][meta.slot] = itemId;
+                    SoundFX.playDressChime();
+                    showToast(`👗 ${catName}에게 [${itemName}] 갈아입혔어요!`);
+                }
+            }
+
+            const actor = document.getElementById(`actor-${catId}`);
+            if (actor) spawnActorParticle(actor, `✨${meta.icon}✨`);
+
+            saveState();
+            updateAllUI();
+        }
+
+        function updateCatCostumeVisuals() {
+            ['kooni', 'cherry'].forEach(catId => {
+                const eq = state.equippedCostumes[catId] || {};
+
+                // 머리 슬롯 (crown / beret)
+                const crownEl = document.getElementById(`${catId}-acc-crown`);
+                const beretEl = document.getElementById(`${catId}-acc-beret`);
+                if (crownEl) crownEl.classList.toggle('hidden', eq.hat !== 'crown');
+                if (beretEl) beretEl.classList.toggle('hidden', eq.hat !== 'beret');
+
+                // 귀 옆 꽃핀 (flower)
+                const flowerEl = document.getElementById(`${catId}-acc-flower`);
+                if (flowerEl) flowerEl.classList.toggle('hidden', eq.pin !== 'flower');
+
+                // 목 장식 (bowtie / 왕리본)
+                const bowtieEl = document.getElementById(`${catId}-acc-bowtie`);
+                const hasBowtie = (eq.neck === 'bowtie');
+                if (bowtieEl) bowtieEl.classList.toggle('hidden', !hasBowtie);
+
+                if (catId === 'kooni') {
+                    const defNeck = document.getElementById('kooni-default-neck');
+                    if (defNeck) defNeck.classList.toggle('hidden', hasBowtie);
+                } else {
+                    const defRibbon = document.getElementById('cherry-neck-ribbon');
+                    if (defRibbon) defRibbon.classList.toggle('hidden', hasBowtie);
+                }
+
+                // 하트 선글라스 (glasses)
+                const glassesEl = document.getElementById(`${catId}-acc-glasses`);
+                if (glassesEl) glassesEl.classList.toggle('hidden', eq.face !== 'glasses');
+
+                // 천사 날개 (wings)
+                const wingsEl = document.getElementById(`${catId}-acc-wings`);
+                if (wingsEl) wingsEl.classList.toggle('hidden', eq.back !== 'wings');
+            });
+        }
+
+        function renderDressPanel() {
+            const kBtn = document.getElementById('dress-target-kooni');
+            const cBtn = document.getElementById('dress-target-cherry');
+            const bonusBadge = document.getElementById('dress-bonus-badge');
+            const grid = document.getElementById('dress-grid');
+            if (!grid) return;
+
+            const isKooni = (state.dressTarget === 'kooni');
+            if (kBtn) {
+                kBtn.className = isKooni
+                    ? 'font-jua text-xs px-2.5 py-1 rounded-lg bg-[#7EC8E3] text-white shadow-sm transition'
+                    : 'font-jua text-xs px-2.5 py-1 rounded-lg bg-[#FFEBF0] text-[#4A3531] transition';
+            }
+            if (cBtn) {
+                cBtn.className = !isKooni
+                    ? 'font-jua text-xs px-2.5 py-1 rounded-lg bg-[#FF5D8F] text-white shadow-sm transition'
+                    : 'font-jua text-xs px-2.5 py-1 rounded-lg bg-[#FFEBF0] text-[#4A3531] transition';
+            }
+            if (bonusBadge) {
+                bonusBadge.textContent = `✨ 착용 보너스 +${getDressCoinBonus()}/초`;
+            }
+
+            const catId = state.dressTarget;
+            const ownedList = state.ownedCostumes[catId] || [];
+            const equippedMap = state.equippedCostumes[catId] || {};
+
+            grid.innerHTML = '';
+            COSTUME_META.forEach(meta => {
+                const isOwned = ownedList.includes(meta.id);
+                const isEquipped = (equippedMap[meta.slot] === meta.id);
+                const itemName = isKooni ? meta.kooniName : meta.cherryName;
+                const canAfford = state.coins >= meta.cost;
+
+                let btnClass = '';
+                let btnLabel = '';
+                if (!isOwned) {
+                    btnClass = canAfford ? 'pastel-pink-btn' : 'pastel-btn opacity-75';
+                    btnLabel = `구매 🪙${meta.cost}`;
+                } else if (isEquipped) {
+                    btnClass = 'pastel-mint-btn';
+                    btnLabel = '착용중 (해제)';
+                } else {
+                    btnClass = 'pastel-btn';
+                    btnLabel = '갈아입히기';
+                }
+
+                const card = document.createElement('div');
+                card.className = `bg-[#FFFDF9] border-2 ${isEquipped ? 'border-[#52B788] bg-[#F3FFF9]' : 'border-[#FFB3C6]'} rounded-2xl p-2 flex flex-col justify-between gap-1.5 shadow-sm`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-lg shrink-0">${meta.icon}</span>
+                            <div class="min-w-0">
+                                <div class="font-jua text-xs text-[#4A3531] truncate">${itemName}</div>
+                                <div class="text-[10px] font-bold text-[#FF5D8F]">초당 코인 +${meta.rateBonus}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="handleDressItemAction('${meta.id}')"
+                        class="${btnClass} font-jua text-[11px] py-1 px-2 w-full flex items-center justify-center">
+                        ${btnLabel}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* ==========================================================================
+           7. 하단 탭 전환 & 탭 3 (🛋️ 방꾸미기)
+           ========================================================================== */
+        function switchTab(tab) {
+            SoundFX.playPickup(840);
+            state.activeTab = tab;
+            saveState();
+            renderTabs();
+        }
+
+        function upgradeFurniture(itemId) {
+            const item = FURNITURE_META.find(f => f.id === itemId);
+            if (!item) return;
+
+            const cost = getFurnitureCost(item);
+            if (state.coins < cost) {
+                SoundFX.playPickup(420);
+                showToast(`냥코인이 부족해요! (필요: ${cost}🪙) 고양이들을 돌봐주세요!`);
+                return;
+            }
+
+            state.coins -= cost;
+            state.furniture[itemId] = (state.furniture[itemId] || 0) + 1;
+            addHouseXp(25);
+            SoundFX.playFanfare();
+            showToast(`✨ ${item.name} Lv.${state.furniture[itemId]} 배치 완료!`);
+            saveState();
+            updateAllUI();
+        }
+
+        function renderFurniturePanel() {
+            const panel = document.getElementById('panel-furniture');
+            if (!panel) return;
+            panel.innerHTML = '';
+
+            FURNITURE_META.forEach(item => {
+                const lv = state.furniture[item.id] || 0;
+                const cost = getFurnitureCost(item);
+                const canAfford = state.coins >= cost;
+
+                const card = document.createElement('div');
+                card.className = 'bg-[#FFFDF9] border-2 border-[#FFB3C6] rounded-2xl p-2 flex flex-col justify-between gap-1.5 shadow-sm';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-lg shrink-0">${item.icon}</span>
+                            <div class="min-w-0">
+                                <div class="font-jua text-xs text-[#4A3531] truncate">${item.name}</div>
+                                <div class="text-[10px] font-bold text-[#FF5D8F]">${item.desc}</div>
+                            </div>
+                        </div>
+                        <span class="font-jua text-[10px] bg-[#FFEBF0] text-[#FF477E] px-1.5 py-0.5 rounded-full shrink-0">
+                            Lv.${lv}
+                        </span>
+                    </div>
+                    <button type="button" onclick="upgradeFurniture('${item.id}')"
+                        class="${canAfford ? 'pastel-pink-btn' : 'pastel-btn opacity-75'} font-jua text-[11px] py-1 px-2 w-full flex items-center justify-center gap-1">
+                        <span>${lv === 0 ? '배치하기' : '업그레이드'}</span>
+                        <span>🪙${cost}</span>
+                    </button>
+                `;
+                panel.appendChild(card);
+            });
+        }
+
+        /* ==========================================================================
+           8. 탭 4: ✏️ 직접 입력·수정 (글자 말풍선 대사 + 숫자 목표·카운트)
+           ========================================================================== */
+        function handleCustomSubmit(e) {
+            e.preventDefault();
+            const typeSel = document.getElementById('custom-type-select');
+            const textInp = document.getElementById('custom-text-input');
+            const numInp = document.getElementById('custom-num-input');
+            if (!typeSel || !textInp || !numInp) return;
+
+            const type = typeSel.value === 'goal' ? 'goal' : 'speech';
+            const text = textInp.value.trim();
+            const num = Math.max(1, Math.min(999999, parseInt(numInp.value, 10) || 1));
+            if (!text) return;
+
+            if (editingEntryId) {
+                const target = state.customEntries.find(item => item.id === editingEntryId);
+                if (target) {
+                    target.type = type;
+                    target.text = text;
+                    target.num = num;
+                }
+                SoundFX.playPickup(950);
+                showToast('글자와 숫자가 수정되었어요 ✏️');
+                cancelCustomEdit();
+            } else {
+                state.customEntries.unshift({
+                    id: 'ce_' + Date.now(),
+                    type,
+                    text,
+                    num,
+                    done: false
+                });
+                SoundFX.playPickup(980);
+                if (type === 'speech') {
+                    const kBubble = document.getElementById('kooni-bubble');
+                    if (kBubble) {
+                        kBubble.textContent = `💬 ${text}`;
+                        kBubble.classList.remove('want-active');
+                    }
+                }
+                showToast(type === 'speech'
+                    ? '새 말풍선 대사가 추가되었어요! 쿠니와 체리가 말해줄 거예요 💬'
+                    : '새 숫자 목표가 추가되었어요! 🎯');
+                textInp.value = '';
+                numInp.value = '30';
+            }
+
+            saveState();
+            renderCustomList();
+        }
+
+        function startCustomEdit(id) {
+            const item = state.customEntries.find(entry => entry.id === id);
+            if (!item) return;
+
+            SoundFX.playPickup(820);
+            editingEntryId = id;
+
+            const typeSel = document.getElementById('custom-type-select');
+            const textInp = document.getElementById('custom-text-input');
+            const numInp = document.getElementById('custom-num-input');
+            const submitBtn = document.getElementById('custom-submit-btn');
+            const cancelBtn = document.getElementById('custom-cancel-btn');
+
+            if (typeSel) typeSel.value = item.type;
+            if (textInp) {
+                textInp.value = item.text;
+                textInp.focus();
+            }
+            if (numInp) numInp.value = item.num;
+            if (submitBtn) submitBtn.textContent = '저장';
+            if (cancelBtn) cancelBtn.classList.remove('hidden');
+        }
+
+        function cancelCustomEdit() {
+            editingEntryId = null;
+            const textInp = document.getElementById('custom-text-input');
+            const numInp = document.getElementById('custom-num-input');
+            const submitBtn = document.getElementById('custom-submit-btn');
+            const cancelBtn = document.getElementById('custom-cancel-btn');
+
+            if (textInp) textInp.value = '';
+            if (numInp) numInp.value = '30';
+            if (submitBtn) submitBtn.textContent = '+ 추가';
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+        }
+
+        function triggerCustomEntry(id) {
+            const item = state.customEntries.find(entry => entry.id === id);
+            if (!item) return;
+
+            if (item.type === 'speech') {
+                SoundFX.playMeow(false);
+                const kBubble = document.getElementById('kooni-bubble');
+                const cBubble = document.getElementById('cherry-bubble');
+                if (kBubble) {
+                    kBubble.textContent = `💬 ${item.text}`;
+                    kBubble.classList.remove('want-active');
+                }
+                if (cBubble) {
+                    cBubble.textContent = `✨ ${item.text}`;
+                    cBubble.classList.remove('want-active');
+                }
+                const reward = Math.min(30, item.num);
+                state.coins += reward;
+                updateHudUI();
+                showToast(`쿠니와 체리가 "${item.text}" 대사를 외쳤어요! +${reward}🪙`);
+            } else {
+                item.done = !item.done;
+                if (item.done) {
+                    const reward = Math.min(100, Math.max(15, Math.floor(item.num / 5)));
+                    state.coins += reward;
+                    addHouseXp(20);
+                    SoundFX.playFanfare();
+                    showToast(`🎯 숫자 목표 달성! 보너스 +${reward}🪙 & XP UP!`);
+                } else {
+                    SoundFX.playPickup(660);
+                }
+                saveState();
+                updateAllUI();
+            }
+        }
+
+        function deleteCustomEntry(id) {
+            SoundFX.playPickup(520);
+            if (editingEntryId === id) cancelCustomEdit();
+            state.customEntries = state.customEntries.filter(entry => entry.id !== id);
+            saveState();
+            renderCustomList();
+            showToast('항목이 삭제되었어요 🗑️');
+        }
+
+        function renderCustomList() {
+            const listEl = document.getElementById('custom-entry-list');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+
+            if (state.customEntries.length === 0) {
+                listEl.innerHTML = `
+                    <li class="bg-white/90 border border-[#FFB3C6] rounded-xl py-3 text-center text-[11px] text-[#846A65]">
+                        등록된 항목이 없어요. 위 입력창에서 글자와 숫자를 추가해보세요!
+                    </li>
+                `;
+                return;
+            }
+
+            state.customEntries.forEach(item => {
+                const li = document.createElement('li');
+                li.className = `bg-[#FFFDF9] border border-[#FFB3C6] rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1.5 ${item.done ? 'opacity-75 bg-[#FFF5F8]' : ''}`;
+                const badge = item.type === 'speech' ? '💬' : (item.done ? '✅' : '🎯');
+
+                li.innerHTML = `
+                    <div onclick="triggerCustomEntry('${item.id}')" class="flex items-center gap-1.5 flex-1 min-w-0 cursor-pointer">
+                        <span class="text-xs shrink-0">${badge}</span>
+                        <span class="text-xs font-bold truncate ${item.done ? 'line-through text-[#846A65]' : 'text-[#4A3531]'}">${escapeHtml(item.text)}</span>
+                        <span class="font-jua text-[10px] bg-[#FFEBF0] text-[#FF477E] px-1.5 py-0.5 rounded-full shrink-0">${item.num}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="startCustomEdit('${item.id}')"
+                            class="bg-[#FFEBF0] text-[#4A3531] border border-[#FFB3C6] rounded-lg px-2 py-0.5 text-[10px] font-bold">
+                            수정
+                        </button>
+                        <button type="button" onclick="deleteCustomEntry('${item.id}')"
+                            class="bg-white text-[#846A65] border border-[#FFD6E0] rounded-lg px-1.5 py-0.5 text-[10px] font-bold">
+                            삭제
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        /* ==========================================================================
+           9. 전체 UI 동기화
+           ========================================================================== */
+        function updateHudUI() {
+            const lvEl = document.getElementById('house-level-txt');
+            const xpTxt = document.getElementById('house-xp-txt');
+            const xpBar = document.getElementById('house-xp-bar');
+            const coinTxt = document.getElementById('coin-count-txt');
+            const rateTxt = document.getElementById('coin-rate-txt');
+            const bondTxt = document.getElementById('bond-level-txt');
+
+            const needXp = state.houseLevel * 100;
+            const pct = Math.min(100, Math.floor((state.houseXp / needXp) * 100));
+
+            if (lvEl) lvEl.textContent = String(state.houseLevel);
+            if (xpTxt) xpTxt.textContent = `${state.houseXp}/${needXp}`;
+            if (xpBar) xpBar.style.width = `${pct}%`;
+            if (coinTxt) coinTxt.textContent = state.coins.toLocaleString();
+            if (rateTxt) rateTxt.textContent = `+${getAutoCoinRate()}/초`;
+            if (bondTxt) bondTxt.textContent = `Lv.${state.bondLevel}`;
+        }
+
+        function updateStatusBars() {
+            const fTxt = document.getElementById('stat-fullness-txt');
+            const fBar = document.getElementById('stat-fullness-bar');
+            const hTxt = document.getElementById('stat-happy-txt');
+            const hBar = document.getElementById('stat-happy-bar');
+            const bTxt = document.getElementById('stat-bond-txt');
+            const bBar = document.getElementById('stat-bond-bar');
+
+            if (fTxt) fTxt.textContent = `${state.fullness}%`;
+            if (fBar) fBar.style.width = `${state.fullness}%`;
+            if (hTxt) hTxt.textContent = `${state.happiness}%`;
+            if (hBar) hBar.style.width = `${state.happiness}%`;
+            if (bTxt) bTxt.textContent = `${state.bondGauge}%`;
+            if (bBar) bBar.style.width = `${state.bondGauge}%`;
+        }
+
+        function updateRoomVisuals() {
+            FURNITURE_META.forEach(item => {
+                const svgEl = document.getElementById(item.svgId);
+                if (!svgEl) return;
+                const unlocked = (state.furniture[item.id] || 0) > 0;
+                svgEl.classList.toggle('hidden', !unlocked);
+            });
+        }
+
+        function renderTabs() {
+            const tabs = ['care', 'dress', 'furniture', 'custom'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                const active = (state.activeTab === t);
+
+                if (btn) {
+                    btn.className = active
+                        ? 'font-jua text-[11px] sm:text-xs py-1.5 rounded-xl bg-[#FF5D8F] text-white shadow-sm transition'
+                        : 'font-jua text-[11px] sm:text-xs py-1.5 rounded-xl text-[#4A3531] hover:bg-[#FFEBF0] transition';
+                }
+                if (panel) {
+                    panel.classList.toggle('hidden', !active);
+                    if (t === 'furniture') {
+                        panel.classList.toggle('grid', active);
+                    } else {
+                        panel.classList.toggle('flex', active);
+                    }
+                }
+            });
+
+            renderDressPanel();
+            renderFurniturePanel();
+            renderCustomList();
+        }
+
+        function updateAllUI() {
+            updateHudUI();
+            updateStatusBars();
+            updateRoomVisuals();
+            updateCatCostumeVisuals();
+            updateDragCardHighlights();
+            renderTabs();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initDragAndDrop();
+            updateAllUI();
+            startWalkAnimationLoop();
+        });
+    </script>
+</body>
+</html>
